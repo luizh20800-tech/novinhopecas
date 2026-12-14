@@ -7,6 +7,27 @@
 <meta name="claude:search" content="Site da Novinho Peças, loja de peças de reposição para linha branca com 4 lojas em Fortaleza (3 na Rua Guilherme Rocha, Centro, e 1 no Jardim Iracema). Busca por modelo, nome ou código, catálogo de 1.143 peças com botão para consultar pelo WhatsApp, endereços das lojas com CNPJ, como comprar e marcas. Logo vermelha e preta, cabeçalho branco e faixa vermelha de categorias.">
 <meta name="description" content="Novinho Peças: peças para lavadora, tanquinho, geladeira, freezer e bebedouro. 4 lojas em Fortaleza. Busque pelo modelo do aparelho e consulte pelo WhatsApp.">
 <link rel="icon" href="img/marca-n.svg" type="image/svg+xml">
+<link rel="canonical" href="https://novinhopecascentro.com.br/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Novinho Peças Centro">
+<meta property="og:title" content="Novinho Peças: peças para linha branca em Fortaleza">
+<meta property="og:description" content="Peças para lavadora, geladeira, freezer e bebedouro. 4 lojas em Fortaleza. Ache pelo modelo e consulte pelo WhatsApp.">
+<meta property="og:url" content="https://novinhopecascentro.com.br/">
+<meta property="og:image" content="https://novinhopecascentro.com.br/img/compartilhar.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#C4161C">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Organization","name":"Novinho Peças Centro","url":"https://novinhopecascentro.com.br/","logo":"https://novinhopecascentro.com.br/img/logo-novinho.svg","sameAs":["https://www.instagram.com/novinhopecas1/"],
+"subOrganization":[
+{"@type":"Store","name":"Novinho Peças","telephone":"+55 85 3253-2600","address":{"@type":"PostalAddress","streetAddress":"Rua Guilherme Rocha, 891","addressLocality":"Fortaleza","addressRegion":"CE","postalCode":"60030-141","addressCountry":"BR"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"08:00","closes":"17:00"}]},
+{"@type":"Store","name":"Novinho Peças Loja 2","telephone":"+55 85 3046-5133","address":{"@type":"PostalAddress","streetAddress":"Rua Guilherme Rocha, 911","addressLocality":"Fortaleza","addressRegion":"CE","postalCode":"60030-141","addressCountry":"BR"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"08:00","closes":"17:00"}]},
+{"@type":"Store","name":"Novinho Peças 3","telephone":"+55 85 3254-5543","address":{"@type":"PostalAddress","streetAddress":"Rua Guilherme Rocha, 937","addressLocality":"Fortaleza","addressRegion":"CE","postalCode":"60030-141","addressCountry":"BR"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"08:00","closes":"17:30"}]},
+{"@type":"Store","name":"Novinho Refrigeração e Pisos","telephone":"+55 85 3235-7005","address":{"@type":"PostalAddress","streetAddress":"Av. Coronel Carvalho, 2473","addressLocality":"Fortaleza","addressRegion":"CE","postalCode":"60341-641","addressCountry":"BR"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"08:00","closes":"17:00"}]}]}
+</script>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600&display=swap">
 <style>
@@ -343,7 +364,7 @@ window.__box=box;
 if(matchMedia('(max-width:600px)').matches)$('#hq').placeholder='Modelo, peça ou código';
 const mapa=l=>l.mapa||'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(l.titulo+', '+l.end+', '+l.bairro+' - CE');
 const tel=t=>'tel:+5585'+t.replace(/\D/g,'').slice(2);
-let all=[],cat='',shown=12,hits=[],n={};
+let all=[],cat='',shown=12,hits=[],n={},only='';
 // static content
 $('#nav').insertAdjacentHTML('beforeend',CATS.map(c=>'<button data-c="'+esc(c)+'">'+esc(c)+'</button>').join('')+'<a class="lojas" href="#lojas">'+ico('<path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/>')+'Nossas lojas</a>');
 $('#lojaslist').innerHTML=LOJAS.map((l,i)=>'<div class="loja"><span class="n">'+(i+1)+'</span><span class="t">'+esc(l.titulo)+'</span><h3>'+esc(l.end)+'</h3><span class="b">'+esc(l.bairro)+'</span><dl><dt>Telefone</dt><dd><a href="'+tel(l.tel)+'">'+esc(l.tel)+'</a></dd><dt>Seg a sex</dt><dd>'+esc(l.hora)+'</dd><dt>Sábado</dt><dd>Consulte o funcionamento</dd></dl><span class="cn">'+esc(l.razao)+' · CNPJ '+esc(l.cnpj)+'</span><a class="btn out" href="'+esc(mapa(l))+'" target="_blank" rel="noopener">'+ico('<path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/>')+'Ver no mapa</a></div>').join('');
@@ -360,15 +381,16 @@ function filters(base){const m={};base.forEach(p=>m[p.k]=(m[p.k]||0)+1);
  $('#flt').innerHTML=opts.map(([v,l,q])=>'<button data-c="'+esc(v)+'" aria-pressed="'+(cat===v)+'">'+esc(l)+'<span>'+fmt(q)+'</span></button>').join('');
  $('#chips').innerHTML=opts.map(([v,l,q])=>'<button data-c="'+esc(v)+'" aria-pressed="'+(cat===v)+'">'+esc(l)+'</button>').join('')}
 function run(){const q=norm($('#q').value).trim();const t=q.split(/\s+/).filter(Boolean);
- const base=all.filter(p=>t.every(x=>p.s.includes(x)||p.z.includes(x.replace(/[\s\-\/]/g,''))));
+ const base=only?all.filter(p=>p.c===only):all.filter(p=>t.every(x=>p.s.includes(x)||p.z.includes(x.replace(/[\s\-\/]/g,''))));
  if(cat&&!base.some(p=>p.k===cat))cat='';filters(base);hits=cat?base.filter(p=>p.k===cat):base;draw()}
 function draw(){const q=$('#q').value.trim();$('#list').innerHTML=hits.slice(0,shown).map(card).join('');
  $('#count').textContent=hits.length?fmt(hits.length)+(hits.length===1?' peça':' peças'):'Nenhuma peça';
  $('#more').hidden=hits.length<=shown;$('#none').hidden=!(q&&hits.length<=3);
  $('#nonewa').href='https://wa.me/'+WA+'?text='+encodeURIComponent('Olá! Procurei "'+q+'" no site da Novinho Peças. Vocês têm?')}
-function go(){shown=($('#q').value.trim()||cat)?24:12;run()}
+function go(){only='';shown=($('#q').value.trim()||cat)?24:12;run()}
 function pick(c){cat=c;go();$('#catalogo').scrollIntoView()}
 $('#q').addEventListener('input',(()=>{let t;return()=>{clearTimeout(t);t=setTimeout(go,150)}})());
+const U=new URLSearchParams(location.search);
 document.addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;
  if(b.closest('#flt')||b.closest('#chips')){cat=b.dataset.c;go();return}
  if(b.closest('#nav')||b.closest('#cats')||b.closest('#ftcats')){e.preventDefault();$('#q').value='';pick(b.dataset.c)}});
@@ -378,7 +400,11 @@ $('#more').addEventListener('click',()=>{shown+=24;draw()});
 fetch('produtos.json').then(r=>r.json()).then(d=>{
  all=d.map(p=>({...p,s:norm(p.n+' '+p.c),z:norm(p.n).replace(/[\s\-\/]/g,'')})).sort((a,b)=>(!a.i)-(!b.i));
  n={};all.forEach(p=>n[p.k]=(n[p.k]||0)+1);catCards();$('#nprod').textContent=fmt(all.length);
- const bw=all.filter(p=>p.z.includes('bwk12')).length;if(bw)$('#demon').textContent=bw+' peças para BWK12';run()
+ const bw=all.filter(p=>p.z.includes('bwk12')).length;if(bw)$('#demon').textContent=bw+' peças para BWK12';
+ const uq=U.get('q'),up=U.get('p');
+ if(up&&all.some(p=>p.c===up)){only=up;shown=24;run();$('#count').textContent='Peça indicada';$('#catalogo').scrollIntoView()}
+ else if(uq){$('#q').value=uq;$('#hq').value=uq;shown=24;run();$('#catalogo').scrollIntoView()}
+ else run()
 }).catch(()=>{$('#count').textContent='Não foi possível carregar o catálogo';$('#none').hidden=false});
 }
 </script>

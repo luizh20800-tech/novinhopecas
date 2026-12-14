@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://novinhopecascentro.com.br/sitemap.xml
