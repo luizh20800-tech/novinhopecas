@@ -63,6 +63,12 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none}
 .link:hover{text-decoration:underline;text-underline-offset:3px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
 </style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-RWFKEF9THD"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-RWFKEF9THD');
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.href;
+if(h.indexOf('wa.me/')>-1){var c=a.closest('.pc');gtag('event','consultar_whatsapp',{local:a.id||(c?'produto':(a.closest('header')?'topo':(a.closest('footer')?'rodape':'pagina'))),peca:c&&c.querySelector('.cd')?c.querySelector('.cd').textContent.replace('Cód. ',''):''})}
+else if(h.indexOf('tel:')===0){gtag('event','ligar_loja',{numero:h.slice(4)})}
+else if(h.indexOf('google.com/maps')>-1||h.indexOf('share.google')>-1){gtag('event','ver_mapa')}},true);</script>
 </head>
 <body>
 
