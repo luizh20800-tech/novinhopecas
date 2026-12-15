@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /revisao-fotos.html
 
 Sitemap: https://novinhopecascentro.com.br/sitemap.xml
